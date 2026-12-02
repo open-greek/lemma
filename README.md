@@ -4,7 +4,7 @@
   <img width="700" alt="Lemma - Modern Greek to English Dictionary for Kindle" src="images/lemma_banner.png">
 </p>
 
-A free Modern Greek-English dictionary for Kindle e-readers. 31K headwords, 568K inflected form lookups, built from Wiktionary data using [Kindling](https://github.com/ciscoriordan/kindling) (a reverse-engineered, ~7,000x faster *kindlegen* replacement). The generator and all helper tools are written in Rust.
+A free Modern Greek-English dictionary for Kindle e-readers. 31K headwords, 568K inflected form lookups, built from Wiktionary data using [Kindling](https://github.com/open-greek/kindling) (a reverse-engineered, ~7,000x faster *kindlegen* replacement). The generator and all helper tools are written in Rust.
 
 <p align="center">
   <img width="600" alt="Lemma dictionary screenshot" src="images/screenshot.jpg">
@@ -73,7 +73,7 @@ Inflection lookup, headword search, and cross-entry links (rewritten to StarDict
 ### Prerequisites
 
 - Rust 1.80+ (edition 2024)
-- [Kindling](https://github.com/ciscoriordan/kindling) (the `kindling-mobi` crate) is pulled automatically from crates.io as a normal dependency; no local checkout is needed. lemma uses Kindling as a library for MOBI generation, and the MOBI step is always invoked via the library (there is no shell-out to `kindling-cli`).
+- [Kindling](https://github.com/open-greek/kindling) (the `kindling-mobi` crate) is pulled automatically from crates.io as a normal dependency; no local checkout is needed. lemma uses Kindling as a library for MOBI generation, and the MOBI step is always invoked via the library (there is no shell-out to `kindling-cli`).
 - Works on macOS, Linux, and Windows
 
 ### Installation
@@ -171,7 +171,7 @@ This cross-references the two data sources, uses corpus frequency as a tiebreake
 
 ### Related Projects
 
-- [Kindling](https://github.com/ciscoriordan/kindling) - MOBI generator for Kindle dictionaries, books, and comics.
+- [Kindling](https://github.com/open-greek/kindling) - MOBI generator for Kindle dictionaries, books, and comics.
 - [Dilemma](https://github.com/open-greek/dilemma) - Greek lemmatizer (provides the inflection lookup tables used by Lemma) plus a POS tagger and dependency parser via `dilemma[tagger]`.
 - [Greenfield New Testament Greek-English Lexicon](https://github.com/open-greek/greenfield-nt-lexicon) - Public-domain 1896 lexicon with EPUB, Kindle, and StarDict editions.
 - [LSJ Greek-English Lexicon](https://github.com/open-greek/lsj-lexicon) - Complete open-licensed Perseus LSJ edition with EPUB, Kindle, StarDict, and reusable JSONL formats.
@@ -219,7 +219,7 @@ The following are filtered out as they cannot be selected in Kindle texts:
 
 ### Building Issues
 
-- **Kindling not found**: Only needed for `.mobi` generation (`-m` flag). Download from [Kindling releases](https://github.com/ciscoriordan/kindling/releases)
+- **Kindling not found**: Only needed for `.mobi` generation (`-m` flag). Download from [Kindling releases](https://github.com/open-greek/kindling/releases)
 - **Download freezes**: Use pre-downloaded data files from the repository
 - **Memory issues**: Use the `-l` option to build smaller test dictionaries first
 
@@ -231,7 +231,7 @@ Splitting is required by [Kindle Publishing Guidelines §15.5](https://kindlegen
 
 ## Git Hooks
 
-A pre-commit hook runs [Kindling's](https://github.com/ciscoriordan/kindling) `kindling validate` against any dictionary OPF whose directory has staged changes, so broken manuscripts can't be committed. It checks against the Amazon Kindle Publishing Guidelines (KPG 2026.1).
+A pre-commit hook runs [Kindling's](https://github.com/open-greek/kindling) `kindling validate` against any dictionary OPF whose directory has staged changes, so broken manuscripts can't be committed. It checks against the Amazon Kindle Publishing Guidelines (KPG 2026.1).
 
 Install it once per clone:
 
@@ -260,5 +260,5 @@ MIT - © 2025-2026 Open Greek
 - Wiktionary contributors for the source data
 - [Kaikki.org](https://kaikki.org/) for providing machine-readable Wiktionary dumps
 - [Dilemma](https://github.com/open-greek/dilemma) for Greek lemmatization and inflection data
-- [Kindling](https://github.com/ciscoriordan/kindling) for MOBI generation
+- [Kindling](https://github.com/open-greek/kindling) for MOBI generation
 - [FrequencyWords](https://github.com/hermitdave/FrequencyWords) for corpus frequency data (MIT license)

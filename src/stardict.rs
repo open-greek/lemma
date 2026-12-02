@@ -181,7 +181,7 @@ fn stardict_description(source_lang: &str) -> String {
         "Greek-{gloss} dictionary built from {src}, with full inflection \
          lookup via .syn redirects.<br>\
          License: CC-BY-SA 4.0 (inherited from Wiktionary).<br>\
-         Generator: kindling (https://github.com/ciscoriordan/kindling, MIT).",
+         Generator: kindling (https://github.com/open-greek/kindling, MIT).",
         gloss = gloss_lang,
         src = source_wiktionary,
     )
@@ -196,7 +196,7 @@ mod tests {
         let d = stardict_description("en");
         assert!(d.contains("English Wiktionary"));
         assert!(d.contains("CC-BY-SA 4.0"));
-        assert!(d.contains("github.com/ciscoriordan/kindling"));
+        assert!(d.contains("github.com/open-greek/kindling"));
     }
 
     #[test]
